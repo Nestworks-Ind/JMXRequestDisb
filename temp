@@ -6,18 +6,8 @@ sampler.getCookieManager().clear()
 log.info("Cookies cleared successfully")
 -------------------------------------------------
 
-// Runs just before the first Launch request is sent
-def cookieManager = sampler.getCookieManager()
-if (cookieManager != null) {
-    cookieManager.clear()
-}
+// Same action as "Clear cookies/cache each iteration", triggered mid-iteration
+sampler.getCookieManager()?.testIterationStart(null)
+sampler.getCacheManager()?.testIterationStart(null)
 
-def cacheManager = sampler.getCacheManager()
-if (cacheManager != null) {
-    cacheManager.clear()
-}
-
-// Clear old correlated values (replace with your variable names)
-["sessionId", "csrfToken", "authToken"].each { vars.remove(it) }
-
-log.info("Cookies, cache and session variables cleared before Launch")
+log.info("Cookies & cache reset before Flow 2 - iteration " + vars.getIteration())
