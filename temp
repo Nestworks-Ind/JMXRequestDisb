@@ -4,3 +4,21 @@ log.info("Clearing cookies before User B login")
 sampler.getCookieManager().clear()
 
 log.info("Cookies cleared successfully")
+-------------------------------------------------
+
+// Clear all cookies (session ID, auth cookies, etc.)
+def cookieManager = sampler.getCookieManager()
+if (cookieManager != null) {
+    cookieManager.clear()
+    log.info("Cookies cleared after logout")
+}
+
+// Clear HTTP cache
+def cacheManager = sampler.getCacheManager()
+if (cacheManager != null) {
+    cacheManager.clear()
+    log.info("Cache cleared after logout")
+}
+
+// Remove correlated values from the old session (use your own variable names)
+["sessionId", "csrfToken", "authToken", "viewState"].each { vars.remove(it) }
